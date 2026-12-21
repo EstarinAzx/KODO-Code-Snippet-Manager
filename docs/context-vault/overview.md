@@ -24,7 +24,8 @@ tags: [context, overview]
 - Watch: `npm run watch`
 - Debug: F5 with the "Run KODO Extension" launch config
 - Tests: none exist. Verify with a build plus `npx tsc --noEmit -p .`
-- Package: the repo root holds built `.vsix` files; the packaging command is not scripted (needs review)
+- Package: `rm -rf dist && npx @vscode/vsce package` (runs `vscode:prepublish`, so it builds too). Writes `kodo-<version>.vsix` to the repo root, which is gitignored.
+- Release: tag `vX.Y.Z`, then a GitHub release titled `KODO vX.Y.Z`, marked pre-release, with the `.vsix` attached
 
 ## Where to look first
 - Message contract: `src/models/types.ts` (`MessageToWebview`, `MessageFromWebview`)

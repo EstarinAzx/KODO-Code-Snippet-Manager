@@ -8,39 +8,40 @@ tags: [context, active-work]
 # Active Work
 
 _Last updated: 2026-12-21 by Claude Code (Opus 5.5)_
-_At commit: 0f41775 (plus the 0.4.0 release commit)_
+_At commit: 40c8a27 (release `v0.4.0` is tag `fd0a8c0`)_
 
 ## Current focus
-The community pack registry is removed (merged via PR #1) and v0.4.0 is packaged and tagged. Still open: locking down the live Firebase backend, getting the new `.vsix` to users, and a manual smoke test.
+Nothing active. v0.4.0 shipped: the community pack registry is removed, KODO is fully local, and the `.vsix` is published as a GitHub release. Left over: a manual smoke test, plus the Firebase lockdown, which the owner chose to defer.
 
 ## Work contract
-- **Authority:** the owner's requests on 2026-12-21: remove the registry and keep KODO local, open a PR and merge it into `master`, then release prep as 0.4.0, add the `packs` check and distribution steps to this baton, and have the agent do the Firebase lockdown.
+- **Authority:** the owner's requests on 2026-12-21: remove the registry and keep KODO local; open a PR and merge it into `master`; prep the release as 0.4.0; publish it as a GitHub release with the `.vsix`; hand off.
 - **Execution:** inline sessions, no relay run.
-- **Storage/integration:** versioned vault. Release commits go straight to `master` (owner-approved); `v0.4.0` is tagged.
-- **Evidence:** `kodo-0.4.0.vsix` built from a clean `dist/` with `npx @vscode/vsce package`: 29 files, about 431 KB, no source, `docs/`, `.env` or Firebase code inside. `npm run build` and `npx tsc --noEmit -p .` pass. No automated tests exist.
+- **Storage/integration:** versioned vault. Small release and baton commits go straight to `master` (owner-approved). Releases follow the existing convention: tag `vX.Y.Z`, a GitHub release titled `KODO vX.Y.Z` marked pre-release, with the `.vsix` attached.
+- **Evidence:** release https://github.com/EstarinAzx/KODO-Code-Snippet-Manager/releases/tag/v0.4.0 has `kodo-0.4.0.vsix` (441,698 bytes, the same file that was built locally). It was built from a clean `dist/` with `npx @vscode/vsce package` and holds 29 files: no source, `docs/`, `.env` or Firebase code. `npm run build` and `npx tsc --noEmit -p .` pass. No automated tests exist.
 - **Pending:** none.
-- **Checkpoint:** complete for this session. The Firebase lockdown was deferred by the owner, so don't prompt for it unless asked.
+- **Checkpoint:** complete.
 
 ## State
-- **In flight:** nothing. Deferred: the Firebase lockdown. Deny-all Firestore rules (`allow read, write: if false` on `/{document=**}`) are ready to deploy with `firebase deploy --only firestore:rules --project kodo-245b7`.
-- **Done:** registry removed (`fab8b8f`, PR #1). On activation KODO deletes the leftover `kodo.githubToken` secret and `kodo.registryCache`. Version is `0.4.0`, the CHANGELOG entry is dated, the `.vsix` is packaged (gitignored, so it exists only where it was built) and `v0.4.0` is tagged.
-- **Usage check (2026-12-21, before lockdown):** an anonymous query of the live `packs` collection found 1 approved pack with 0 downloads. Pending packs are not readable without admin access.
-- **Deferred (owner's choice, 2026-12-21):** the Firebase lockdown. The owner judged the risk low (1 approved pack, 0 downloads, new uploads stay pending without admin approval). The remaining risk is billing abuse on a pay-as-you-go plan. The local Firebase CLI login is for a different Google account, see [[firebase-backend-still-live]].
+- **In flight:** nothing.
+- **Done:** registry removed (`fab8b8f`, PR #1). On activation KODO deletes the leftover `kodo.githubToken` secret and `kodo.registryCache`. 0.4.0 bumped, CHANGELOG dated, tagged and released on GitHub.
+- **Usage check (2026-12-21):** an anonymous query of the live `packs` collection found 1 approved pack with 0 downloads. Pending packs are not readable without admin access.
+- **Deferred (owner's choice, 2026-12-21):** the Firebase lockdown. The owner judged the risk low: 1 approved pack, 0 downloads, and new uploads stay pending without admin approval. The remaining risk is billing abuse on a pay-as-you-go plan. See [[firebase-backend-still-live]] for the steps and the account trap. Don't prompt for it unless asked.
 
 ## Pick up here
-1. Deferred, only if the owner asks: log the Firebase CLI in with the account that owns `kodo-245b7` (`firebase login:add`, then check that `firebase projects:list` shows it). Then deploy the deny-all rules. Verify: an anonymous `runQuery` on `packs` for `status == "approved"` must return `PERMISSION_DENIED`.
-2. Distribute the new `.vsix` to users. How it is distributed (Marketplace with `vsce publish` and a publisher token, a GitHub release, or by hand) is the owner's call. Until users update, 0.3.x installs keep calling the backend.
-3. Smoke-test by hand with F5: Template Packs shows only the pack list and "Import from file", and install/uninstall still work.
+No active work. Pick a new task. Loose ends, in priority order:
+1. Smoke-test v0.4.0 by hand: install the released `.vsix` (or F5), then open Template Packs. Only the pack list and "Import from file" should show, and install/uninstall should work.
+2. Only if the owner asks: deploy deny-all Firestore rules (`allow read, write: if false` on `/{document=**}`) with `firebase deploy --only firestore:rules --project kodo-245b7`, using the Google account that owns the project. Verify that an anonymous `runQuery` on `packs` for `status == "approved"` returns `PERMISSION_DENIED`.
 
 ## Skills for next session
-- superpowers:verification-before-completion — the manual F5 smoke test is still unverified
+- superpowers:verification-before-completion — the manual smoke test is still unverified
 
 ## Open questions
-- How should the `.vsix` be distributed to users?
+None.
 
 ## Recent context
 - The registry vulnerabilities that drove the removal are listed in [[2026-12-21-remove-community-registry]].
-- Existing issues not touched by this change: `npm audit` reports 16 dev-dependency vulnerabilities. The `kodo.importPack` command is contributed in `package.json` but never registered, so running it from the palette fails (the panel button works). `npm run lint` needs eslint, which is not installed.
+- The release is a GitHub pre-release only. Nothing was published to the VS Code Marketplace.
+- Existing issues not touched by this work: `npm audit` reports 16 dev-dependency vulnerabilities. The `kodo.importPack` command is contributed in `package.json` but never registered, so running it from the palette fails (the panel button works). `npm run lint` needs eslint, which is not installed.
 
 ## Related
 - [[overview]]
