@@ -2,7 +2,7 @@
 
 All notable changes to KODO will be documented in this file.
 
-## [Unreleased]
+## [0.4.0] — 2026-12-21
 
 ### Removed
 - **Community Pack Registry** — Removed the Firebase-backed online registry, GitHub sign-in, pack publishing and star ratings. KODO is now fully local: no network calls and no account. Built-in packs and **Import from file** still work.

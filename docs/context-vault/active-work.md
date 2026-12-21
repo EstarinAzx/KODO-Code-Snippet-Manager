@@ -8,34 +8,35 @@ tags: [context, active-work]
 # Active Work
 
 _Last updated: 2026-12-21 by Claude Code (Opus 5.5)_
-_At commit: fab8b8f_
+_At commit: 0f41775 (plus the 0.4.0 release commit)_
 
 ## Current focus
-The community pack registry was removed so KODO is fully local. The change is merged into `master` via PR #1. What is left is outside the repo (shutting down the Firebase backend) plus the release.
+The community pack registry is removed (merged via PR #1) and v0.4.0 is packaged and tagged. Still open: locking down the live Firebase backend, getting the new `.vsix` to users, and a manual smoke test.
 
 ## Work contract
-- **Authority:** the owner's request on 2026-12-21: trace the community upload feature, remove it, keep the extension local, write this baton, commit and push, then open a PR and merge it into `master`.
-- **Execution:** single session.
-- **Storage/integration:** versioned vault. Branch `remove-community-registry` was merged into `master` via PR #1 (merge commit).
-- **Evidence:** at `fab8b8f`, a clean `npm run build` (after deleting `dist/`) and `npx tsc --noEmit -p .` both pass. `dist/` contains no Firebase code and no network calls. There are no automated tests, and the UI was not clicked through by hand.
+- **Authority:** the owner's requests on 2026-12-21: remove the registry and keep KODO local, open a PR and merge it into `master`, then release prep as 0.4.0, add the `packs` check and distribution steps to this baton, and have the agent do the Firebase lockdown.
+- **Execution:** inline sessions, no relay run.
+- **Storage/integration:** versioned vault. Release commits go straight to `master` (owner-approved); `v0.4.0` is tagged.
+- **Evidence:** `kodo-0.4.0.vsix` built from a clean `dist/` with `npx @vscode/vsce package`: 29 files, about 431 KB, no source, `docs/`, `.env` or Firebase code inside. `npm run build` and `npx tsc --noEmit -p .` pass. No automated tests exist.
 - **Pending:** none.
-- **Checkpoint:** complete. Next authorized action: the owner shuts down the Firebase backend and decides the release.
+- **Checkpoint:** incomplete. Next action: the Firebase lockdown, which needs the owner's login (see Blocked).
 
 ## State
-- **In flight:** nothing.
-- **Done this session:** deleted `FirebaseService`, the registry hook/components, the `firebase/` backend and its config. Removed the `registry*` message types and handlers, the publish/sign-in commands, the `firebase` and `dotenv` deps and the webpack Firebase defines. On activation KODO now deletes the leftover `kodo.githubToken` secret and `kodo.registryCache`. The Template Packs panel lists installed non-built-in packs so they stay uninstallable. README and CHANGELOG (`[Unreleased]`) are updated.
-- **Blocked:** the Firebase shutdown needs the owner's console access, see [[firebase-backend-still-live]].
+- **In flight:** Firebase lockdown. Deny-all Firestore rules (`allow read, write: if false` on `/{document=**}`) are ready to deploy with `firebase deploy --only firestore:rules --project kodo-245b7`.
+- **Done:** registry removed (`fab8b8f`, PR #1). On activation KODO deletes the leftover `kodo.githubToken` secret and `kodo.registryCache`. Version is `0.4.0`, the CHANGELOG entry is dated, the `.vsix` is packaged (gitignored, so it exists only where it was built) and `v0.4.0` is tagged.
+- **Usage check (2026-12-21, before lockdown):** an anonymous query of the live `packs` collection found 1 approved pack with 0 downloads. Pending packs are not readable without admin access.
+- **Blocked:** the Firebase CLI on the build machine is logged in to a Google account that does not own `kodo-245b7`, see [[firebase-backend-still-live]].
 
 ## Pick up here
-1. The owner locks down or deletes the Firebase project (deny-all rules or project delete). Until then, 0.3.x installs still talk to it.
-2. To release: bump `package.json` from `0.3.5` (this is a breaking change), date the `[Unreleased]` CHANGELOG heading, `rm -rf dist`, then build and package.
+1. The owner logs the Firebase CLI in with the account that owns `kodo-245b7` (`firebase login:add`, then check that `firebase projects:list` shows it). Then deploy the deny-all rules. Verify: an anonymous `runQuery` on `packs` for `status == "approved"` must return `PERMISSION_DENIED`.
+2. Distribute the new `.vsix` to users. How it is distributed (Marketplace with `vsce publish` and a publisher token, a GitHub release, or by hand) is the owner's call. Until users update, 0.3.x installs keep calling the backend.
 3. Smoke-test by hand with F5: Template Packs shows only the pack list and "Import from file", and install/uninstall still work.
 
 ## Skills for next session
 - superpowers:verification-before-completion — the manual F5 smoke test is still unverified
 
 ## Open questions
-- Version number for the release that drops the registry (0.4.0 or 1.0.0)?
+- How should the `.vsix` be distributed to users?
 
 ## Recent context
 - The registry vulnerabilities that drove the removal are listed in [[2026-12-21-remove-community-registry]].

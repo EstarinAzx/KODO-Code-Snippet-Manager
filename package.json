@@ -2,7 +2,7 @@
   "name": "kodo",
   "displayName": "KODO — Code Snippet Manager",
   "description": "Save, organize, and drag-and-drop code snippets directly in your editor. Folder & tag organization, syntax-highlighted previews, template variables, template packs, and right-click Save to KODO.",
-  "version": "0.3.5",
+  "version": "0.4.0",
   "license": "MIT",
   "publisher": "kodo",
   "repository": {
