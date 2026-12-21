@@ -1,17 +1,19 @@
 import * as vscode from 'vscode';
 import { KodoSidebarProvider } from './providers/KodoSidebarProvider';
 import { StorageService } from './services/StorageService';
-import { FirebaseService } from './services/FirebaseService';
 import { SnippetService } from './services/SnippetService';
 import { registerSaveSnippetCommand } from './commands/saveSnippet';
 import { registerInsertSnippetCommand } from './commands/insertSnippet';
 
 export function activate(context: vscode.ExtensionContext) {
     const storage = new StorageService(context);
-    const firebase = new FirebaseService(context);
+
+    // Community registry was removed (0.3.x): drop the GitHub token and registry cache it left behind.
+    context.secrets.delete('kodo.githubToken');
+    context.globalState.update('kodo.registryCache', undefined);
 
     // ─── Sidebar Provider ───
-    const sidebarProvider = new KodoSidebarProvider(context.extensionUri, storage, firebase);
+    const sidebarProvider = new KodoSidebarProvider(context.extensionUri, storage);
     context.subscriptions.push(
         vscode.window.registerWebviewViewProvider(KodoSidebarProvider.viewType, sidebarProvider)
     );

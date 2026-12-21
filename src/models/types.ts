@@ -64,37 +64,6 @@ export interface KodoData {
     packs: TemplatePack[];
 }
 
-// ─── Registry Types ───
-
-export interface RegistryPack {
-    id: string;
-    name: string;
-    description: string;
-    author: string;
-    authorId: string;
-    language: string;
-    icon: string;
-    version: string;
-    snippetCount: number;
-    downloads: number;
-    rating: number;
-    ratingCount: number;
-    tags: string[];
-    fileUrl: string;
-    manifest?: string;
-    status: 'pending' | 'approved' | 'rejected';
-    createdAt: number;
-    updatedAt: number;
-}
-
-export interface RegistryUser {
-    id: string;
-    githubUsername: string;
-    displayName: string;
-    avatarUrl: string;
-    publishedPackCount: number;
-}
-
 // ─── Message Types (Webview ↔ Extension Host) ───
 
 export type MessageToWebview =
@@ -102,10 +71,7 @@ export type MessageToWebview =
     | { type: 'update'; data: KodoData }
     | { type: 'snippetInserted'; snippetId: string }
     | { type: 'importResult'; success: boolean; count: number }
-    | { type: 'packsUpdate'; packs: TemplatePack[]; availablePacks: PackManifest[] }
-    | { type: 'registryPacks'; packs: RegistryPack[]; hasMore: boolean }
-    | { type: 'registryAuthState'; user: RegistryUser | null }
-    | { type: 'registryPublishResult'; success: boolean; message: string };
+    | { type: 'packsUpdate'; packs: TemplatePack[]; availablePacks: PackManifest[] };
 
 export type MessageFromWebview =
     | { type: 'ready' }
@@ -126,12 +92,6 @@ export type MessageFromWebview =
     | { type: 'uninstallPack'; packId: string }
     | { type: 'importPack' }
     | { type: 'getAvailablePacks' }
-    | { type: 'registryFetchPacks'; page: number; sortBy: string; language?: string; search?: string }
-    | { type: 'registryInstallPack'; packId: string; fileUrl: string; manifest?: string }
-    | { type: 'registryRatePack'; packId: string; stars: number }
-    | { type: 'registryPublishPack'; folderId: string; name: string; description: string; icon: string; language: string; version: string }
-    | { type: 'registrySignIn' }
-    | { type: 'registrySignOut' }
     | { type: 'duplicateSnippet'; snippetId: string }
     | { type: 'moveSnippet'; snippetId: string; targetFolderId: string };
 

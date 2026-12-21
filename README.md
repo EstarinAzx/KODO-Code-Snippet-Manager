@@ -48,9 +48,6 @@ Install curated collections of ready-to-use code snippets in one click. Ships wi
 - **Node.js Backend** — Express routes, middleware, and server patterns
 - **TypeScript Snippets** — Type definitions, generics, and TS-specific patterns
 
-### Community Pack Registry
-Browse, install, and rate community-created template packs from the online registry. Sign in with GitHub to publish your own packs and rate others.
-
 ### Theme Aware
 Automatically matches your IDE theme — dark, light, or high contrast. Selection highlights, syntax colors, and UI elements all adapt.
 
@@ -72,7 +69,7 @@ Built-in code editor with:
 3. **Save a snippet** — select code in your editor → right-click → *Save to KODO*
 4. **Insert a snippet** — click **Insert** on any snippet card, or drag it into your editor
 5. **Organize** — create folders and tags to keep your collection tidy
-6. **Browse Packs** — open Template Packs to install built-in or community snippet collections
+6. **Browse Packs** — open Template Packs to install built-in packs or import a pack from a `.json` file
 
 ---
 

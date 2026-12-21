@@ -2,6 +2,15 @@
 
 All notable changes to KODO will be documented in this file.
 
+## [Unreleased]
+
+### Removed
+- **Community Pack Registry** — Removed the Firebase-backed online registry, GitHub sign-in, pack publishing and star ratings. KODO is now fully local: no network calls and no account. Built-in packs and **Import from file** still work.
+- On activation, KODO deletes the stored GitHub token and registry cache left over from 0.3.x.
+- Packs already installed from the registry stay installed as local packs and can be uninstalled from the Template Packs panel.
+
+---
+
 ## [0.3.5] — 2026-03-10
 
 ### Features
